@@ -117,8 +117,6 @@
 
 <!-- ============ 1. PORTADA: SOBRE ============ -->
 <section class="hero" id="inicio">
-  <img width="160" height="144" class="hero__orn hero__orn--l" src="assets/img/orn-rosa.webp" alt="" data-float>
-  <img width="160" height="144" class="hero__orn hero__orn--r" src="assets/img/orn-granate.webp" alt="" data-float>
   <div class="hero__track" id="heroTrack">
     <div class="hero__pin">
   <h1 class="hero__script"><img width="1400" height="427" class="script-draw" src="assets/img/script-nombres.webp" alt="Camila &amp; Jorge" fetchpriority="high"></h1>
@@ -175,16 +173,14 @@
 
   <!-- tarjeta granate con la fecha -->
   <div class="datecard" data-zoom>
-    <img width="1080" height="1339" class="datecard__bg" src="assets/img/marco-granate.webp" alt="" loading="lazy">
+    <img width="1339" height="1080" class="datecard__bg" src="assets/img/marco-granate.webp" alt="" loading="lazy">
     <p class="date-big date-big--pink"><span class="date-big__six">6</span><span class="date-big__de">de</span><span class="date-big__mes">noviembre</span><span class="date-big__year">2027</span><span class="date-big__place">Mérida, Yucatán</span></p>
   </div>
 
   <!-- cuenta atrás -->
   <div class="count" id="cuenta-atras">
     <img width="112" height="104" class="pix pix--mariposa" src="assets/img/pix-mariposa.webp" alt="" data-float>
-    <img width="93" height="155" class="pix pix--flor" src="assets/img/pix-flor.webp" alt="" data-float>
-    <img width="380" height="227" class="pix pix--casa" src="assets/img/pix-casa.webp" alt="" data-float>
-    <img width="520" height="655" class="count__plane" id="plane" src="assets/img/avion.webp" alt="">
+    <img width="520" height="290" class="count__plane" id="plane" src="assets/img/avion.webp" alt="">
     <a class="count__rsvp" href="#rsvp">RSVP</a>
     <div class="flips" id="flips" role="img" aria-label="Faltan 366 días"></div>
     <p class="count__dias">Días</p>
@@ -192,7 +188,10 @@
   </div>
 
   <!-- nombres -->
-  <div class="names" data-reveal>
+  <div class="names-wrap" data-reveal>
+    <img width="93" height="155" class="perch perch--flor" src="assets/img/pix-flor.webp" alt="">
+    <img width="380" height="227" class="perch perch--casa" src="assets/img/pix-casa.webp" alt="">
+  <div class="names">
     <img width="242" height="730" class="names__flower" src="assets/img/flor-blanca.webp" alt="" loading="lazy">
     <p class="names__main names__main--a">Camila<br>Escalante Heckmuller</p>
     <p class="names__main names__main--b">Jorge Ángel<br>García de los Huertos Sánchez</p>
@@ -207,6 +206,7 @@
       <p class="names__p">Pedro<br>García de los Huertos Vidal</p>
       <p class="names__p">María Dolores<br>Sánchez Rodríguez</p>
     </div>
+  </div>
   </div>
 
   <!-- ============ 4. ITINERARIO ============ -->
@@ -251,11 +251,11 @@
   <div class="dress" id="dress-code">
     <h2 class="dress__title"><img width="800" height="332" class="script-draw" src="assets/img/script-dress.webp" alt="Dress"><span data-from="right">Code</span></h2>
     <img width="479" height="567" class="dress__legs" src="assets/img/piernas.webp" alt="" loading="lazy">
-    <p class="dress__theme" data-reveal>Nature in<br>the wild</p>
-    <div class="acc" aria-hidden="true">
+    <div class="acc">
+      <p class="dress__theme">Nature in<br>the wild</p>
       <img width="157" height="235" class="acc__i acc__i--peine" src="assets/img/peine.webp" alt="" loading="lazy">
       <img width="295" height="350" class="acc__i acc__i--perfume" src="assets/img/perfume.webp" alt="" loading="lazy">
-      <img width="293" height="357" class="acc__i acc__i--gafas" src="assets/img/gafas.webp" alt="" loading="lazy">
+      <img width="290" height="129" class="acc__i acc__i--gafas" src="assets/img/gafas.webp" alt="" loading="lazy">
       <img width="360" height="348" class="acc__i acc__i--bicho" src="assets/img/perfume-bicho.webp" alt="" loading="lazy">
       <img width="238" height="418" class="acc__i acc__i--zapatos" src="assets/img/zapatos.webp" alt="" loading="lazy">
     </div>
@@ -330,12 +330,12 @@
           <li data-d="2027-10-26"><b>26</b></li>
           <li data-d="2027-10-27"><b>27</b></li>
           <li data-d="2027-10-28"><b>28</b></li>
-          <li data-d="2027-10-29"><b>29</b><span class="mk mk--fly only-muertos"><img width="520" height="655" src="assets/img/avion.webp" alt=""></span><span class="lbl only-muertos">Vuela por la tarde</span></li>
+          <li data-d="2027-10-29"><b>29</b><span class="mk mk--fly only-muertos"><img width="520" height="290" src="assets/img/avion.webp" alt=""></span><span class="lbl only-muertos">Vuela por la tarde</span></li>
           <li data-d="2027-10-30"><b>30</b></li>
           <li data-d="2027-10-31"><b>31</b><span class="mk"><svg><use href="#i-marigold"/></svg></span></li>
           <li data-d="2027-11-01" class="hol"><b>1</b><span class="mk"><svg><use href="#i-skull"/></svg></span><span class="lbl">Festivo</span></li>
           <li data-d="2027-11-02"><b>2</b><span class="mk"><svg><use href="#i-marigold"/></svg></span><span class="lbl">Muertos</span></li>
-          <li data-d="2027-11-03"><b>3</b><span class="mk mk--fly only-boda"><img width="520" height="655" src="assets/img/avion.webp" alt=""></span><span class="lbl only-boda">Vuela por la tarde</span></li>
+          <li data-d="2027-11-03"><b>3</b><span class="mk mk--fly only-boda"><img width="520" height="290" src="assets/img/avion.webp" alt=""></span><span class="lbl only-boda">Vuela por la tarde</span></li>
           <li data-d="2027-11-04"><b>4</b><span class="mk"><svg><use href="#i-flag-mx"/></svg></span><span class="lbl">Cena</span></li>
           <li data-d="2027-11-05"><b>5</b><span class="mk"><svg><use href="#i-float"/></svg></span><span class="lbl">Preboda</span></li>
           <li data-d="2027-11-06" class="wed"><b>6</b><span class="mk"><svg><use href="#i-heart"/></svg></span><span class="lbl">¡Boda!</span></li>
@@ -475,12 +475,12 @@
 
 <!-- ============ 10. RSVP ============ -->
 <section class="rsvp" id="rsvp">
-  <img width="405" height="702" class="rsvp__bottles" src="assets/img/botellas.webp" alt="" loading="lazy" data-float>
   <div class="stage">
     <h2 class="h2 h2--cream" data-reveal>¿Vienes?</h2>
     <p class="lead lead--cream" data-reveal>Confírmanos si vienes y si te acompaña alguien.</p>
 
     <form class="card" id="rsvpForm" novalidate data-reveal>
+      <img width="405" height="702" class="rsvp__bottles" src="assets/img/botellas.webp" alt="" loading="lazy">
       <div class="field">
         <label for="f-name">Nombre y apellidos</label>
         <input id="f-name" name="nombre" autocomplete="name" enterkeyhint="next" required>

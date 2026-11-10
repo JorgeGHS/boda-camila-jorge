@@ -399,7 +399,7 @@
   }, true);
 
   // Parallax suave de piezas decorativas
-  $$(".guia__corn, .rsvp__bottles, .muertos__mask, .hero__orn, .names__flower, .pix").forEach(function (elx, i) {
+  $$(".guia__corn, .muertos__mask, .names__flower, .pix--mariposa").forEach(function (elx, i) {
     var amp = (i % 2 ? -1 : 1) * 40;
     var base = elx.classList.contains("names__flower") ? "translateX(-50%) " : "";
     scrub(elx.parentElement, 1, 0, function (p) { elx.style.translate = (elx.classList.contains("names__flower") ? "-50% " : "0 ") + ((p - .5) * amp * 2) + "px"; }, true);
