@@ -369,7 +369,7 @@ p { margin: 0; }
 /* =========================================================
    7. DÍA DE MUERTOS
    ========================================================= */
-.muertos { position: relative; background: var(--sky); color: var(--ink); padding-bottom: 120px; overflow: hidden; }
+.muertos { position: relative; background: var(--sky); color: var(--ink); padding-bottom: 170px; overflow: hidden; }
 .garland { position: relative; display: flex; justify-content: center; gap: 1.5vw; padding-top: 18px; }
 .garland::before { content: ""; position: absolute; left: 0; right: 0; top: 18px; height: 2px; background: var(--merlot); }
 .garland img { width: 19vw; max-width: 150px; transform-origin: 50% 0; animation: flap 3.2s ease-in-out infinite; }
@@ -422,18 +422,17 @@ p { margin: 0; }
 .cal-legend li { display: flex; gap: 10px; align-items: center; }
 .sw { flex: none; width: 18px; height: 18px; border-radius: 50%; border: 2px dashed #c8323a; }
 .sw-ic { flex: none; width: 20px; height: 20px; }
-.places { list-style: none; margin: 0 calc(-1 * var(--gr)) 0 calc(-1 * var(--gl)); padding: 4px var(--gr) 14px var(--gl); display: grid; grid-auto-flow: column; grid-auto-columns: 78%; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gl); scrollbar-width: none; }
+.places { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 32px; }
 .places::-webkit-scrollbar { display: none; }
-.place { scroll-snap-align: start; background: var(--cream); border-radius: 20px; padding: 16px 16px 18px; box-shadow: 4px 4px 0 var(--merlot); min-width: 0; }
+.place { padding: 16px 0 18px; border-top: 1px solid rgba(115,21,28,.35); min-width: 0; }
 .place p { font-size: .95rem; }
 .place .place__name { font-family: var(--f-serif); text-transform: uppercase; font-size: 1.45rem; line-height: 1; color: var(--merlot); margin-bottom: 8px; }
-.place--home { background: var(--merlot-bg); box-shadow: 4px 4px 0 var(--olive); color: var(--cream); }
-.place--home .place__name { color: var(--pink); }
+.place--home .place__name::after { content: " ♥"; color: #c8323a; }
 
 /* =========================================================
    8. GUÍA
    ========================================================= */
-.guia { position: relative; background: var(--peach); padding: 80px 0 110px; overflow: hidden; }
+.guia { position: relative; background: var(--slate); padding: 80px 0 110px; overflow: hidden; }
 .guia__corn { position: absolute; right: -16px; top: 18px; width: 120px; }
 .guia__flower { position: absolute; left: -20px; bottom: -10px; width: 130px; transform-origin: 50% 100%; animation-name: sway; }
 .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 24px 0 18px; }
@@ -442,7 +441,7 @@ p { margin: 0; }
 .panel { display: grid; gap: 16px; }
 .panel__intro { font-size: 1rem; }
 .route { position: relative; background: var(--cream); border-radius: 20px; padding: 18px 18px 18px 22px; box-shadow: 5px 5px 0 var(--merlot); min-width: 0; }
-.route::before, .route::after { content: ""; position: absolute; left: -9px; width: 18px; height: 18px; border-radius: 50%; background: var(--peach); }
+.route::before, .route::after { content: ""; position: absolute; left: -9px; width: 18px; height: 18px; border-radius: 50%; background: var(--slate); }
 .route::before { top: 30px; } .route::after { bottom: 30px; }
 .route__tag { font-family: var(--f-serif); text-transform: uppercase; letter-spacing: .12em; font-size: .85rem; color: var(--olive); }
 .route__title { margin: 2px 0 10px; font-family: var(--f-serif); font-weight: 400; text-transform: uppercase; font-size: 1.8rem; line-height: 1; color: var(--merlot); }
@@ -578,7 +577,7 @@ p { margin: 0; }
   .road { max-width: 900px; margin-inline: auto; }
   .muertos__mask { width: 96px; right: 0; top: -30px; }
   .muertos__pinata { width: 170px; left: 3%; }
-  .places { margin: 0; padding: 4px 0 14px; grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible; }
+  .places { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .guia__corn { width: 180px; right: 4%; }
   .guia__flower { width: 190px; left: 3%; }
   .tabs { display: flex; flex-wrap: wrap; }
