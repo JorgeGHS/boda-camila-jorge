@@ -198,6 +198,12 @@
       var body = el("div", "spot__body");
       var head = el("p", "spot__name", it.nombre);
       body.appendChild(head);
+      if (it.precio) {
+        var pr = el("span", "spot__price"); pr.setAttribute("aria-label", "Precio " + it.precio + " de 4");
+        pr.appendChild(el("b", "", "€".repeat(it.precio)));
+        if (it.precio < 4) pr.appendChild(el("i", "", "€".repeat(4 - it.precio)));
+        head.appendChild(pr);
+      }
       if (it.tipo) body.appendChild(el("p", "spot__type", it.tipo));
       var meta = [];
       if (it.zona) meta.push(it.zona);

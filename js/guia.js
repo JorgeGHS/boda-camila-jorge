@@ -14,11 +14,23 @@
 //      enlace: "https://maps.app.goo.gl/...", // o un enlace exacto de Maps
 //      mapas: [{ txt: "Norte", enlace: "..." }], // varios locales
 //                                           // (si no se pone, se usa "nombre, Mérida, Yucatán")
-//      descuento: "10% con el código ..."   // solo hoteles
+//      precio (1-4, se pinta como €€€€), descuento: "10% con el código ..."   // solo hoteles
 //    },
 // ===================================================================
 window.GUIA = {
-  hoteles: [],
+  hoteles: [
+    { nombre: "Sureño", tipo: "Boutique con piscina en la azotea", zona: "Centro norte", precio: 1, aviso: "1 Llave Michelin", enlace: "https://www.google.com/maps/place/Hotel+Sure%C3%B1o/@20.984777,-89.6242521,17z/data=!3m1!4b1!4m9!3m8!1s0x8f56711a2a4227d7:0x672ef56dbae5f1e7!5m2!4m1!1i2!8m2!3d20.984777!4d-89.6216718!16s%2Fg%2F11td3x4_rn?entry=ttu" },
+    { nombre: "TreeHouse", tipo: "Casa colonial entre plantas", zona: "Santa Ana · Paseo de Montejo", precio: 2, aviso: "1 Llave Michelin", enlace: "https://www.google.com/maps/search/?api=1&query=TreeHouse%20Boutique%20Hotel%2C%20%23489%20C.%2043%2C%2058%20y%2060%2C%20M%C3%A9rida%2C%20M%C3%A9xico" },
+    { nombre: "Decu Downtown", tipo: "Azotea, piscina y spa", zona: "Santa Lucía", precio: 2, enlace: "https://www.google.com/maps/search/?api=1&query=Decu%20Downtown%2C%20Calle%2056%20%23468%2C%20Parque%20Santa%20Luc%C3%ADa%2C%20M%C3%A9rida%2C%20M%C3%A9xico" },
+    { nombre: "Cigno", tipo: "Casona con dos piscinas", zona: "La Ermita", precio: 2, aviso: "1 Llave Michelin", enlace: "https://maps.app.goo.gl/aNoc7eMy1XoMEJBx6" },
+    { nombre: "Ya'ax", tipo: "Jardín, piscina y spa", zona: "La Mejorada", precio: 2, enlace: "https://www.google.com/maps/place/YA'AX+Hotel+Boutique,+Calle+57,+Parque+de+la+Mejorada,+Centro,+M%C3%A9rida,+Yuc./@20.984777,-89.6242521,17z/data=!4m5!3m4!1s0x8f5671668a075215:0xeba8dc55fef5db63!8m2!3d20.9692307!4d-89.6181042?entry=ttu" },
+    { nombre: "Casa Azul", tipo: "Mansión del siglo XIX", zona: "Junto a Paseo de Montejo", precio: 2, enlace: "https://www.google.com/maps/place/Casa+Azul+Hotel+Monumento+Historico/@19.8750598,-99.738026,6z/data=!4m13!1m2!2m1!1scasa+azul+merida!3m9!1s0x8f56715963382747:0xee88e29e755ede1d!5m2!4m1!1i2!8m2!3d20.9822369!4d-89.6206624!15sChBjYXNhIGF6dWwgbWVyaWRhWhIiEGNhc2EgYXp1bCBtZXJpZGGSAQVob3RlbJoBI0NoWkRTVWhOTUc5blMwVkpRMEZuU1VSbGJITjZla0YzRUFF4AEA!16s%2Fg%2F1tf76kvg?entry=ttu" },
+    { nombre: "Casa Puuc", tipo: "Casa de diseño de 1914", zona: "García Ginerés", precio: 3, enlace: "https://www.google.com/maps/place/Casa+Puuc/@20.989105,-89.6361769,17z/data=!3m1!4b1!4m9!3m8!1s0x8f5673fa603be1ef:0xb62fd31c14403390!5m2!4m1!1i2!8m2!3d20.989105!4d-89.6335966!16s%2Fg%2F11j0clmhcf?entry=ttu" },
+    { nombre: "Hotel Sevilla", tipo: "Casona colonial renovada", zona: "Junto a la Plaza Grande", precio: 3, aviso: "1 Llave Michelin", enlace: "https://www.google.com/maps/search/?api=1&query=Hotel%20Sevilla%2C%20Calle%2062%20511%2C%20Centro%2C%20M%C3%A9rida%2C%20M%C3%A9xico" },
+    { nombre: "Hacienda Xcanatún", tipo: "Hacienda con spa, más relax", zona: "A las afueras de Mérida", precio: 3, enlace: "https://www.google.com/maps/search/?api=1&query=Hacienda%20Xcanat%C3%BAn%2C%20Calle%2020%20S/N%20x%2019%20y%2019A%2C%20Comisar%C3%ADa%20Xcanat%C3%BAn%2C%20M%C3%A9rida%2C%20M%C3%A9xico" },
+    { nombre: "Casa Lecanda", tipo: "Boutique pequeño y con encanto", zona: "Junto a Paseo de Montejo", precio: 3, enlace: "https://www.google.com/maps/place/Casa+Lecanda+Boutique+Hotel,+Calle+47+entre+54+%26+56,+Zona+Paseo+Montejo,+Centro,+Yuc./@19.8750598,-99.738026,6z/data=!4m8!3m7!1s0x8f56715d7089a4c1:0xf6dc37fc5c2ecd84!5m2!4m1!1i2!8m2!3d20.9748973!4d-89.6176364?entry=ttu" },
+    { nombre: "Casa Olivia", tipo: "Solo cuatro habitaciones", zona: "Barrio de Santiago", precio: 4, enlace: "https://www.google.com/maps/place/Casa+Olivia/@20.9710891,-89.6327133,17z/data=!3m1!4b1!4m9!3m8!1s0x8f56737671ed3cff:0x9a5cf47332ceca31!5m2!4m1!1i2!8m2!3d20.9710891!4d-89.630133!16s%2Fg%2F11nngcc1r1?entry=ttu" }
+  ],
 
   desayuno: [
     { nombre: "La Lupita", tipo: "Mítica del mercado", zona: "Mercado de Santiago", pide: "Torta de lechón", aviso: "Hay cola, merece la pena", enlace: "https://maps.app.goo.gl/GFozCkCveDrkKug96" },
