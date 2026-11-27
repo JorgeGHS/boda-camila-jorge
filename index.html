@@ -128,7 +128,7 @@
     <div class="env__cardclip">
       <div class="env__card" id="envCard">
         <p class="env__place">Mérida, Yucatán</p>
-        <p class="date-big"><span class="date-big__six">6</span><span class="date-big__de">de</span><span class="date-big__mes">noviembre</span><span class="date-big__year">2027</span></p>
+        <p class="date-big"><span class="date-big__six">6</span><span class="date-big__de">de</span><span class="date-big__mes">noviembre</span><span class="date-big__year">de 2027</span></p>
       </div>
     </div>
     <div class="env__front" aria-hidden="true">
@@ -174,7 +174,7 @@
   <!-- tarjeta granate con la fecha -->
   <div class="datecard" data-zoom>
     <img width="1339" height="1080" class="datecard__bg" src="assets/img/marco-granate.webp" alt="" loading="lazy">
-    <p class="date-big date-big--pink"><span class="date-big__six">6</span><span class="date-big__de">de</span><span class="date-big__mes">noviembre</span><span class="date-big__year">2027</span><span class="date-big__place">Mérida, Yucatán</span></p>
+    <p class="date-big date-big--pink"><span class="date-big__six">6</span><span class="date-big__de">de</span><span class="date-big__mes">noviembre</span><span class="date-big__year">de 2027</span><span class="date-big__place">Mérida, Yucatán</span></p>
   </div>
 
   <!-- cuenta atrás -->
@@ -308,7 +308,6 @@
     <figure class="altar" data-zoom>
       <img width="300" height="444" class="muertos__mask" src="assets/img/mascara.webp" alt="" loading="lazy" data-swing>
       <img width="1100" height="842" src="assets/img/altar-muertos.webp" alt="Altar de muertos dibujado por Camila, con calaverita, papel picado, cempasúchil y ofrendas" loading="lazy">
-      <figcaption>Altar de muertos · dibujo de Camila</figcaption>
     </figure>
 
     <div class="cal-card" data-reveal>
@@ -431,9 +430,14 @@
       <div class="list" data-list="hoteles"></div>
     </div>
     <div class="panel" role="tabpanel" id="p-comer" aria-labelledby="tab-comer" hidden>
-      <p class="panel__intro">Toca <b>Maps</b> para ir. Los más top, mejor con reserva.</p>
-      <h3 class="list__title">Desayunos <span class="list__count" data-count="desayuno"></span></h3><div class="list" data-list="desayuno"></div>
-      <h3 class="list__title">Comidas y cenas <span class="list__count" data-count="restaurantes"></span></h3><div class="list" data-list="restaurantes"></div>
+      <details class="fold">
+        <summary class="list__title">Desayunos <span class="list__count" data-count="desayuno"></span><span class="fold__icon" aria-hidden="true"></span></summary>
+        <div class="list" data-list="desayuno"></div>
+      </details>
+      <details class="fold">
+        <summary class="list__title">Comidas y cenas <span class="list__count" data-count="restaurantes"></span><span class="fold__icon" aria-hidden="true"></span></summary>
+        <div class="list" data-list="restaurantes"></div>
+      </details>
     </div>
     <div class="panel" role="tabpanel" id="p-hacer" aria-labelledby="tab-hacer" hidden>
       <p class="panel__intro">Planes en Mérida y alrededores para los días antes y después de la boda.</p>
