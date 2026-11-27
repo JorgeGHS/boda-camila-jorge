@@ -195,14 +195,30 @@
     var ul = el("ul", "spots");
     items.forEach(function (it) {
       var li = el("li", "spot");
-      var head = el(it.enlace ? "a" : "p", "spot__name", it.nombre);
-      if (it.enlace) { head.href = it.enlace; head.target = "_blank"; head.rel = "noopener"; head.textContent = it.nombre + " ↗"; }
-      li.appendChild(head);
-      if (it.zona) li.appendChild(el("p", "spot__zone", it.zona));
-      if (it.nota) li.appendChild(el("p", "spot__note", it.nota));
-      if (it.descuento) li.appendChild(el("p", "spot__deal", it.descuento));
+      if (it.emoji) li.appendChild(el("span", "spot__emoji", it.emoji)).setAttribute("aria-hidden", "true");
+      var body = el("div", "spot__body");
+      var head = el("p", "spot__name", it.nombre);
+      body.appendChild(head);
+      if (it.tipo) body.appendChild(el("p", "spot__type", it.tipo));
+      var meta = [];
+      if (it.zona) meta.push(it.zona);
+      if (it.pide) meta.push("Pide: " + it.pide);
+      if (meta.length) body.appendChild(el("p", "spot__meta", meta.join(" · ")));
+      if (it.nota) body.appendChild(el("p", "spot__note", it.nota));
+      if (it.aviso) body.appendChild(el("p", "spot__flag", it.aviso));
+      if (it.descuento) body.appendChild(el("p", "spot__deal", it.descuento));
+      li.appendChild(body);
+      var q = it.mapa || (it.nombre + ", Mérida, Yucatán");
+      var a = el("a", "spot__map");
+      a.href = it.enlace || ("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q));
+      a.target = "_blank"; a.rel = "noopener";
+      a.setAttribute("aria-label", "Abrir " + it.nombre + " en Google Maps");
+      a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" fill="currentColor"/><circle cx="12" cy="10" r="2.6" fill="var(--slate)"/></svg><span>Maps</span>';
+      li.appendChild(a);
       ul.appendChild(li);
     });
+    var cnt = document.querySelector('[data-count="' + box.dataset.list + '"]');
+    if (cnt) cnt.textContent = items.length;
     box.appendChild(ul);
   });
 
