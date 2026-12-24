@@ -63,5 +63,25 @@ window.GUIA = {
     { nombre: "La Pigua", tipo: "Mariscos estilo Campeche", zona: "Alcalá Martín", pide: "Manitas de cangrejo" }
   ],
 
-  planes: []
+  merida: [
+    { nombre: "Paseo de Montejo", tipo: "La avenida de las mansiones", zona: "Centro norte", nota: "Recórrelo andando de la Plaza Grande al Monumento a la Patria", mapa: "Paseo de Montejo, Mérida, Yucatán" },
+    { nombre: "Casas Gemelas", tipo: "Mansión con su mobiliario original", zona: "Paseo de Montejo 495", aviso: "Cierra los lunes", mapa: "Montejo 495 Casa Museo, Mérida, Yucatán" },
+    { nombre: "Quinta Montes Molina", tipo: "Casona de 1902, con visita guiada", zona: "Paseo de Montejo", mapa: "Quinta Montes Molina, Mérida, Yucatán" },
+    { nombre: "Palacio Cantón", tipo: "Museo de Antropología e Historia", zona: "Paseo de Montejo", aviso: "Cierra los lunes", mapa: "Museo Regional de Antropología Palacio Cantón, Mérida, Yucatán" },
+    { nombre: "Monumento a la Patria", tipo: "Glorieta tallada en piedra", zona: "Final del Paseo de Montejo", mapa: "Monumento a la Patria, Mérida, Yucatán" },
+    { nombre: "Gran Museo del Mundo Maya", tipo: "El museo maya imprescindible", zona: "Norte", aviso: "Cierra los martes", mapa: "Gran Museo del Mundo Maya, Mérida, Yucatán" },
+    { nombre: "Plaza Grande y Catedral", tipo: "El corazón de la ciudad", zona: "Centro", nota: "La Catedral de San Ildefonso es de las más antiguas de América", mapa: "Plaza Grande, Mérida, Yucatán" },
+    { nombre: "Museo Casa Montejo", tipo: "Casa del conquistador, siglo XVI", zona: "Plaza Grande", aviso: "Cierra los lunes", mapa: "Museo Casa Montejo, Mérida, Yucatán" },
+    { nombre: "Parque de Santa Lucía", tipo: "Serenata yucateca los jueves", zona: "Centro", mapa: "Parque de Santa Lucía, Mérida, Yucatán" },
+    { nombre: "Callejear por el centro", tipo: "Calle 60 y sus parques", zona: "Santiago, Santa Ana, San Juan, La Mejorada", mapa: "Calle 60, Centro, Mérida, Yucatán" }
+  ],
+  excursiones: [
+    { nombre: "Uxmal", tipo: "Ciudad maya entre la selva", zona: "Ruta Puuc", nota: "Si puedes, quédate al espectáculo de luz por la noche", aviso: "A 1 h en coche", mapa: "Zona Arqueológica de Uxmal, Yucatán" },
+    { nombre: "Izamal", tipo: "El pueblo mágico amarillo", zona: "Convento y pirámides", pide: "Cochinita pibil en Kinich", aviso: "A 1 h en coche", mapas: [
+        { txt: "Izamal", enlace: "https://www.google.com/maps/search/?api=1&query=Convento%20de%20San%20Antonio%20de%20Padua%2C%20Izamal%2C%20Yucat%C3%A1n" },
+        { txt: "Kinich", enlace: "https://www.google.com/maps/search/?api=1&query=Restaurante%20Kinich%2C%20Calle%2027%20299%2C%20Izamal%2C%20Yucat%C3%A1n" } ] },
+    { nombre: "Celestún", tipo: "Flamencos y manglares en lancha", zona: "Costa oeste", nota: "Después, marisco y playa", aviso: "A 1 h 30 en coche", mapa: "Reserva de la Biosfera Ría Celestún, Yucatán" },
+    { nombre: "Cenotes de Homún", tipo: "Baño en agua cristalina", zona: "Anillo de cenotes", nota: "Lleva bañador y escarpines", aviso: "A 1 h en coche", mapa: "Cenotes Homún, Yucatán" },
+    { nombre: "Chichén Itzá", tipo: "La gran pirámide de Kukulkán", zona: "Camino a Valladolid", nota: "Ve a primera hora, antes del calor y los autobuses", aviso: "A 1 h 45 en coche", mapa: "Zona Arqueológica de Chichén Itzá, Yucatán" }
+  ]
 };

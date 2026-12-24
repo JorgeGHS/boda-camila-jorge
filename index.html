@@ -442,8 +442,14 @@
       </details>
     </div>
     <div class="panel" role="tabpanel" id="p-hacer" aria-labelledby="tab-hacer" hidden>
-      <p class="panel__intro">Planes en Mérida y alrededores para los días antes y después de la boda.</p>
-      <div class="list" data-list="planes"></div>
+      <details class="fold">
+        <summary class="list__title">En Mérida <span class="list__count" data-count="merida"></span><span class="fold__icon" aria-hidden="true"></span></summary>
+        <div class="list" data-list="merida"></div>
+      </details>
+      <details class="fold">
+        <summary class="list__title">Excursiones <span class="list__count" data-count="excursiones"></span><span class="fold__icon" aria-hidden="true"></span></summary>
+        <div class="list" data-list="excursiones"></div>
+      </details>
     </div>
   </div>
 </section>
