@@ -532,6 +532,8 @@ p { margin: 0; }
 .field input:focus, .field textarea:focus { outline: none; border-bottom-color: var(--merlot); border-bottom-width: 2px; }
 .field textarea { border: 1.5px solid rgba(239,229,214,.7); border-radius: 12px; padding: 10px 12px; }
 .field textarea { resize: vertical; }
+.field input::placeholder { color: rgba(239,229,214,.45); }
+.field__hint { font-size: .86rem; line-height: 1.35; color: rgba(239,229,214,.8); }
 .js-attending { display: grid; gap: 18px; }
 .choice { display: flex; flex-wrap: wrap; gap: 8px; }
 .choice input { position: absolute; opacity: 0; width: 1px; height: 1px; }
