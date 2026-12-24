@@ -209,13 +209,33 @@
       if (it.zona) meta.push(it.zona);
       if (it.pide) meta.push("Pide: " + it.pide);
       if (meta.length) body.appendChild(el("p", "spot__meta", meta.join(" · ")));
-      if (it.nota) body.appendChild(el("p", "spot__note", it.nota));
+      if (it.nota && !it.descuento) body.appendChild(el("p", "spot__note", it.nota));
       if (it.aviso) body.appendChild(el("p", "spot__flag", it.aviso));
-      if (it.descuento) body.appendChild(el("p", "spot__deal", it.descuento));
+      if (it.descuento) {
+        var deal = el("div", "spot__deal");
+        deal.appendChild(el("span", "spot__pct", it.descuento + " dto."));
+        if (it.codigo) {
+          var cb = el("button", "spot__code");
+          cb.type = "button"; cb.setAttribute("data-copy", it.codigo); cb.setAttribute("data-copy-label", it.codigo);
+          cb.setAttribute("aria-label", "Copiar el código " + it.codigo);
+          cb.textContent = it.codigo;
+          deal.appendChild(cb);
+        }
+        body.appendChild(deal);
+        if (it.nota) body.appendChild(el("p", "spot__note spot__note--deal", it.nota));
+        li.classList.add("spot--deal");
+      }
       li.appendChild(body);
       var mapsIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" fill="currentColor"/><circle cx="12" cy="10" r="2.6" fill="var(--slate)"/></svg>';
       var links = it.mapas || [{ txt: "Maps", enlace: it.enlace || ("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(it.mapa || (it.nombre + ", Mérida, Yucatán"))) }];
       var wrap = el("div", "spot__maps");
+      if (it.reserva) {
+        var rb = el("a", "spot__map spot__book");
+        rb.href = it.reserva; rb.target = "_blank"; rb.rel = "noopener";
+        rb.setAttribute("aria-label", "Reservar en " + it.nombre);
+        rb.innerHTML = "<span>Reservar</span>";
+        wrap.appendChild(rb);
+      }
       links.forEach(function (m) {
         var a = el("a", "spot__map");
         a.href = m.enlace; a.target = "_blank"; a.rel = "noopener";
