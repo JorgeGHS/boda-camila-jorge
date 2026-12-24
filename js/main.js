@@ -213,7 +213,7 @@
       if (it.aviso) body.appendChild(el("p", "spot__flag", it.aviso));
       if (it.descuento) {
         var deal = el("div", "spot__deal");
-        deal.appendChild(el("span", "spot__pct", it.descuento + " dto."));
+        deal.appendChild(el("span", "spot__pct", /%$/.test(it.descuento) ? it.descuento + " dto." : it.descuento));
         if (it.codigo) {
           var cb = el("button", "spot__code");
           cb.type = "button"; cb.setAttribute("data-copy", it.codigo); cb.setAttribute("data-copy-label", it.codigo);
