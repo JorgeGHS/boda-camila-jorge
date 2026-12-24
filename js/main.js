@@ -271,6 +271,9 @@
     var choice = form.querySelector('input[name="asistencia"]:checked');
     if (!name.value.trim()) return showError("Escribe tu nombre para saber quién eres.", name);
     if (!/^\S+@\S+\.\S+$/.test(email.value.trim())) return showError("Revisa el email: parece que falta algo.", email);
+    var phone = form.elements.whatsapp, digits = phone.value.replace(/[^\d+]/g, "").replace(/^00/, "+");
+    if (digits.replace(/\D/g, "").length < 9) return showError("Escribe tu número de WhatsApp.", phone);
+    if (digits.charAt(0) !== "+") return showError("Añade el prefijo del país al WhatsApp (+34, +52…).", phone);
     if (!choice) return showError("Dinos si podrás venir.", $("#f-yes"));
     if (choice.value === "si") {
       var plus = form.querySelector('input[name="acompanante"]:checked');
@@ -280,6 +283,7 @@
     }
     var data = { personas: choice.value !== "si" ? 0 : (plusVal === "si" ? 2 : 1) };
     new FormData(form).forEach(function (v, k) { data[k] = v; });
+    data.whatsapp = digits;
     data.enviado = new Date().toISOString();
     function done() {
       Array.prototype.forEach.call(form.children, function (c) { if (c !== thanks) c.hidden = true; });

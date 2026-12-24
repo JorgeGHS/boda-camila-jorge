@@ -494,6 +494,11 @@
         <label for="f-email">Email</label>
         <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" enterkeyhint="next" required>
       </div>
+      <div class="field">
+        <label for="f-phone">WhatsApp</label>
+        <input id="f-phone" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" enterkeyhint="next" placeholder="+34 600 000 000" required aria-describedby="f-phone-hint">
+        <p class="field__hint" id="f-phone-hint">Con prefijo (+34, +52…). Karimm, nuestro wedding planner, te escribirá por aquí.</p>
+      </div>
       <fieldset class="field">
         <legend>¿Podrás venir?</legend>
         <div class="choice">
@@ -534,10 +539,6 @@
           <label for="f-song">Una canción que no puede faltar</label>
           <input id="f-song" name="cancion" autocomplete="off">
         </div>
-      </div>
-      <div class="field">
-        <label for="f-msg">Una nota para nosotros</label>
-        <textarea id="f-msg" name="mensaje" rows="3"></textarea>
       </div>
       <p class="form-error" id="formError" role="alert" hidden></p>
       <button class="btn" type="submit" id="submitBtn">Enviar respuesta</button>
