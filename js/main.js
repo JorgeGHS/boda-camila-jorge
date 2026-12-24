@@ -231,7 +231,7 @@
       var wrap = el("div", "spot__maps");
       if (it.reserva) {
         var rb = el("a", "spot__map spot__book");
-        rb.href = it.reserva; rb.target = "_blank"; rb.rel = "noopener";
+        rb.href = it.reserva; if (!/^mailto:/.test(it.reserva)) { rb.target = "_blank"; rb.rel = "noopener"; }
         rb.setAttribute("aria-label", "Reservar en " + it.nombre);
         rb.innerHTML = "<span>Reservar</span>";
         wrap.appendChild(rb);
